@@ -2,7 +2,6 @@ import utils
 import time
 import random
 import shell
-import shutil
 
 name = "tung tung tung sahur"
 fname = "brr brr patapim"
@@ -80,7 +79,7 @@ def terminal(user,device):
         
             
 
-def playGame(introBool=True):
+def story(introBool=True):
     if introBool == True:
         print("Welcome to CorpNet IT Helpdesk")
         utils.wait()
@@ -118,5 +117,4 @@ def playGame(introBool=True):
     terminal(fname, "office1-desktop")
 
 
-utils.loading(loadBool)
-playGame()
+
