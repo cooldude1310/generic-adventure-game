@@ -42,3 +42,31 @@ def help():
 
 def man(comm):
     print("access and print manpage for command <comm> from respective .txt")
+
+
+
+
+def terminal(user,device):
+    print("welcome to msh!\nfor a list of commands, type help")
+    while True:
+        prompt = input(f"[{user.lower()}@{device}] ~ ").strip()
+        if prompt == "":
+            print()
+        else:
+            lprompt = prompt.split()
+            mcomm = lprompt[0]
+            if prompt == "help":
+                shell.help()
+            elif "ssh rocky@192.168.42.73" == prompt:
+                time.sleep(.125)
+                terminal("rocky","portable-earth-thinking-machine")
+            elif "man" == mcomm:
+                shell.man(prompt.split())
+            elif "clear" == mcomm:
+                utils.clrscreen()
+            elif "exit" == mcomm:
+                return
+            elif user == "rocky" and prompt == "sudo pacman -S gameshore":
+                pacman("gameshore")
+            else:
+                print(f"msh: command not found: {mcomm}")
