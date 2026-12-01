@@ -54,7 +54,7 @@ def pacman(package):
         
             
 
-def story(introBool=True):
+def story(introBool:bool=True):
     if introBool == True:
         print("Welcome to CorpNet IT Helpdesk")
         utils.wait()
