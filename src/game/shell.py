@@ -45,7 +45,9 @@ def man(comm):
 
 def genie():
     print("Hey! I see you need to know something. What can I help you with?")
-    question = str(input(":"))  
+    utils.wait()
+    print("**options**")
+    question = str(input(":")).strip().capitalize()  
 
 
 def terminal(user,device):
