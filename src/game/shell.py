@@ -43,7 +43,9 @@ def help():
 def man(comm):
     print("access and print manpage for command <comm> from respective .txt")
 
-
+def genie():
+    print("Hey! I see you need to know something. What can I help you with?")
+    question = str(input(":"))  
 
 
 def terminal(user,device):
@@ -60,6 +62,8 @@ def terminal(user,device):
             elif "ssh rocky@192.168.42.73" == prompt:
                 time.sleep(.125)
                 terminal("rocky","portable-earth-thinking-machine")
+            elif "genie" == mcomm:
+                genie()
             elif "man" == mcomm:
                 shell.man(prompt.split())
             elif "clear" == mcomm:
