@@ -106,14 +106,14 @@ def terminal(user,device):
             lprompt = prompt.split()
             mcomm = lprompt[0]
             if prompt == "help":
-                shell.help()
+                help()
             elif "ssh rocky@192.168.42.73" == prompt:
                 time.sleep(.125)
                 terminal("rocky","portable-earth-thinking-machine")
             elif "genie" == mcomm:
                 genie()
             elif "man" == mcomm:
-                shell.man(prompt.split())
+                man(lprompt)
             elif "clear" == mcomm:
                 utils.clrscreen()
             elif "exit" == mcomm:
