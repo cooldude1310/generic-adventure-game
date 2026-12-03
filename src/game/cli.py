@@ -1,6 +1,7 @@
 import story
-from utils import loading as ld
+import utils 
 def playGame():
-    utils.ld(True)
+    utils.loading(True)
     story.mainStory()
     
+playGame()
