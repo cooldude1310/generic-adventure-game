@@ -24,25 +24,25 @@ def loading(loadtime=random.randint(1,15), enabled=True):
                 print(f"Loading {x} \n {loadtime - i - 1} seconds remaining")
                 time.sleep(1 / len(loadicons))
 
-def verification(user):
-    method = 0
-    while True:
-        clrscreen()
-        print("How would you like to verify your account?")
-        print("""
-    1. Password
-    2. Email
-    3. SMS
-    4. Call
-    5. Chess Match
-    6. Leave
+#def verification(user):
+#    method = 0
+#    while True:
+#        clrscreen()
+#        print("How would you like to verify your account?")
+#        print("""
+#    1. Password
+#    2. Email
+#    3. SMS
+#    4. Call
+#    5. Chess Match
+#    6. Leave
 
-**Please enter a number 1-6**
-    """)
-    try:
-        method = int(input("").strip())
-        break
-    except ValueError:
-        print("Please enter a valid whole number.")
+#**Please enter a number 1-6**
+#    """)
+#    try:
+#        method = int(input("").strip())
+#        break
+#    except ValueError:
+#        print("Please enter a valid whole number.")
 
-verification("Rocky")
+#verification("Rocky")
