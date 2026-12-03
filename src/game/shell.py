@@ -23,7 +23,7 @@ commands = {
         'usage':"sudo pacman -S <package name>"
     },
 }
-
+installedgames = []
 def help():
     for i in commands:
         if i != "gs":
@@ -74,5 +74,10 @@ def terminal(user,device):
                 return
             elif user == "rocky" and prompt == "sudo pacman -S gameshore":
                 pacman("gameshore")
+            elif "gameshore" in pkgs and mcomm == "gs":
+                if lprompt[1] == "-l" or lprompt[1] == "--list":
+                    print("list of games that can be installed and their descriptions. ")
+                elif lprompt[1] == "-i" or lprompt[1] == "--install":
+                    installedgames.append[lprompt[2]]
             else:
                 print(f"msh: command not found: {mcomm}")
