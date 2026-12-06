@@ -1,0 +1,12 @@
+import random
+import utils
+
+positions = [0,1,2,3,4,5,6,7,8,9,10,11,12]
+
+
+def play():
+    utils.clrscreen()
+    for i in [0,3,2]:
+        print(f'{positions[0+i]}|{positions[1+i]|{positions[2+i]}}')
+        print("_____")
+play()

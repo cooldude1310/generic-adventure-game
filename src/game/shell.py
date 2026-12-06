@@ -1,4 +1,5 @@
 import utils
+import ttt
 
 commands = {
     "help":{
@@ -92,11 +93,9 @@ def man(comm):
     print("access and print manpage for command <comm> from respective .txt")
 
 def genie():
-    print("Hey! I see you need to know something. What can I help you with?")
+    print("Hey! I see you need to know something. You will have to beat me in a game of tic tac toe.")
     utils.wait()
-    print("**options**")
-    question = input(":").strip().capitalize()  
-
+    win = ttt.play()
 
 def terminal(user,device):
     print("welcome to msh!\nfor a list of commands, type help")
