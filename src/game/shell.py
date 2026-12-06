@@ -1,3 +1,5 @@
+import utils
+
 commands = {
     "help":{
         'action':"list avalable commands and what they do",
