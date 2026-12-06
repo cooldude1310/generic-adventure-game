@@ -95,7 +95,7 @@ def genie():
     print("Hey! I see you need to know something. What can I help you with?")
     utils.wait()
     print("**options**")
-    question = str(input(":")).strip().capitalize()  
+    question = input(":").strip().capitalize()  
 
 
 def terminal(user,device):
