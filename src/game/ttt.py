@@ -4,13 +4,13 @@
 import random
 import utils
 
-positions = [0,1,2,3,4,5,6,7,8,]
+pos = [0,1,2,3,4,5,6,7,8,]
 
 
 def play():
     utils.clrscreen()
     for i in [0,3,6]:
-        print(f'{positions[0+i]}|{positions[1+i]}|{positions[2+i]}')
+        print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
         if not i == 6:
             print("_____")
 play()
