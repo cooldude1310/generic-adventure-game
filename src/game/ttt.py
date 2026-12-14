@@ -4,7 +4,7 @@
 import random
 import utils
 
-pos = [0,1,2,3,4,5,6,7,8,]
+pos = [0,1,2,3,4,5,6,7,8]
 
 def checkforend():
     #check for left vertical
@@ -61,6 +61,10 @@ def play():
         for i in [0,3,6]:
             print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
             if not i == 6:
-                print("_____")
+                print("-----")
         checkforend()
+        choice = int(input("Enter a valid number currently shown on the grid\n:").strip())
+        if choice in pos:
+            pos[choice] = "X"
+
 play()
