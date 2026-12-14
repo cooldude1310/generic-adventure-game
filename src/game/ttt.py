@@ -43,6 +43,12 @@ def checkforend():
             return True
         else:
             return False
+    #check for negative sloped diagonal
+    elif pos[0] == pos[4] and pos[0] == pos[8]:
+        if pos[0] == "X":
+            return True
+        else:
+            return False
 def play():
     while True:
         utils.clrscreen()
