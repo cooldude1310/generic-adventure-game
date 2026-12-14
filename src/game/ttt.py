@@ -19,12 +19,18 @@ def checkforend():
             return True
         else:
             return False
+    #check for right vertical
     elif pos[2] == pos[5] and pos[2] == pos[8]:
         if pos[2] == "X":
             return True
         else:
             return False
-
+    #check for top row
+    elif pos[0] == pos[1] and pos[0] == pos[2]:
+        if pos[0] == "X":
+            return True
+        else:
+            return False
 def play():
     while True:
         utils.clrscreen()
