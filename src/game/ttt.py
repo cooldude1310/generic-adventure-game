@@ -55,16 +55,27 @@ def checkforend():
             return True
         else:
             return False
+
+def bot():
+    while True:
+        botchoice = random.randint(0,8)
+        if botchoice in pos:
+            pos[botchoice] = "Y"
+
 def play():
     while True:
+        if checkforend() == True:
+            print("Congrats! You win!")
+        elif checkforend() == False:
+            print("You loose l bozo")
         utils.clrscreen()
         for i in [0,3,6]:
             print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
             if not i == 6:
                 print("-----")
-        checkforend()
-        choice = int(input("Enter a valid number currently shown on the grid\n:").strip())
+        choice = int(input("Enter a valid number currently shown on the grid\n:").strip().lower())
         if choice in pos:
             pos[choice] = "X"
+        bot()
 
 play()
