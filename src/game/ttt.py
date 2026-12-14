@@ -49,6 +49,12 @@ def checkforend():
             return True
         else:
             return False
+    #check for positive sloped diagonal
+    elif pos[2] == pos[4] and pos[2] == pos[6]:
+        if pos[2] == "X":
+            return True
+        else:
+            return False
 def play():
     while True:
         utils.clrscreen()
