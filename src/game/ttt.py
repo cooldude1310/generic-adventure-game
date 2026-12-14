@@ -10,15 +10,20 @@ def checkforend():
     #check for left vertical
     if pos[0] == pos[3] and pos[0] == pos[6]:
         if pos[0] == "X":
-            return "W"
+            return True
         else:
-            return "L"
+            return False
     #check for middle vertical
     elif pos[1] == pos[4] and pos[1] == pos[7]:
         if pos[1] == "X":
-            return "W"
+            return True
         else:
-            return "L"
+            return False
+    elif pos[2] == pos[5] and pos[2] == pos[8]:
+        if pos[2] == "X":
+            return True
+        else:
+            return False
 
 def play():
     while True:
