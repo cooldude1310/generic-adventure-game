@@ -14,7 +14,7 @@ def checkforend():
         else:
             return "L"
     #check for middle vertical
-    if pos[1] == pos[4] and pos[1] == pos[7]:
+    elif pos[1] == pos[4] and pos[1] == pos[7]:
         if pos[1] == "X":
             return "W"
         else:
