@@ -69,11 +69,12 @@ def bot():
 
 def play():
     while True:
-        if checkforend() == True:
+        if wincondition == 1:
             print("Congrats! You win!")
             return "Win"
-        if checkforend() == False:
+        elif wincondition == -1:
             print("You loose l bozo")
+            return
         utils.clrscreen()
         for i in [0,3,6]:
             print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
