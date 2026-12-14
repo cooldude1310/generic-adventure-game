@@ -31,6 +31,12 @@ def checkforend():
             return True
         else:
             return False
+    #check for middle row
+    elif pos[3] == pos[4] and pos[3] == pos[5]:
+        if pos[3] == "X":
+            return True
+        else:
+            return False
 def play():
     while True:
         utils.clrscreen()
