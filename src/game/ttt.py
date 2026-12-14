@@ -6,67 +6,73 @@ import utils
 
 pos = [0,1,2,3,4,5,6,7,8]
 
+#0 = hasnt won yet
+#-1 = lost
+#1 = won
+wincondition = 0
 def checkforend():
     #check for left vertical
     if pos[0] == pos[3] and pos[0] == pos[6]:
         if pos[0] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for middle vertical
     elif pos[1] == pos[4] and pos[1] == pos[7]:
         if pos[1] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for right vertical
     elif pos[2] == pos[5] and pos[2] == pos[8]:
         if pos[2] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for top row
     elif pos[0] == pos[1] and pos[0] == pos[2]:
         if pos[0] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for middle row
     elif pos[3] == pos[4] and pos[3] == pos[5]:
         if pos[3] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for bottom row
     elif pos[6] == pos[7] and pos[6] == pos[8]:
         if pos[6] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for negative sloped diagonal
     elif pos[0] == pos[4] and pos[0] == pos[8]:
         if pos[0] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
     #check for positive sloped diagonal
     elif pos[2] == pos[4] and pos[2] == pos[6]:
         if pos[2] == "X":
-            return True
+            wincondition = 1
         else:
-            return False
+            wincondition = -1
 
 def bot():
     while True:
         botchoice = random.randint(0,8)
         if botchoice in pos:
-            pos[botchoice] = "Y"
+            pos[botchoice] = "O"
+            return
 
 def play():
     while True:
         if checkforend() == True:
             print("Congrats! You win!")
-        elif checkforend() == False:
+            return "Win"
+        if checkforend() == False:
             print("You loose l bozo")
         utils.clrscreen()
         for i in [0,3,6]:
@@ -76,6 +82,6 @@ def play():
         choice = int(input("Enter a valid number currently shown on the grid\n:").strip().lower())
         if choice in pos:
             pos[choice] = "X"
-        bot()
+            bot()
 
 play()
