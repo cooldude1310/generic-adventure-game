@@ -83,15 +83,16 @@ def play():
         elif wincondition == -1:
             print("You loose l bozo")
             return wincondition
-        utils.clrscreen()
-        getavalablepositions()
-        for i in [0,3,6]:
-            print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
-            if not i == 6:
-                print("-----")
-        choice = int(input("Enter a valid number currently shown on the grid\n:").strip().lower())
-        if choice in pos:
-            pos[choice] = "X"
-            bot()
+        elif wincondition == 0:
+            utils.clrscreen()
+            getavalablepositions()
+            for i in [0,3,6]:
+                print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
+                if not i == 6:
+                    print("-----")
+            choice = int(input("Enter a valid number currently shown on the grid\n:").strip().lower())
+            if choice in pos:
+                pos[choice] = "X"
+                bot()
 
 play()
