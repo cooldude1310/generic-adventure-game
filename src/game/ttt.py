@@ -75,24 +75,27 @@ def bot():
                     pos[botchoice] = "O"
                     utils.wait(False, random.randint(1,3))
                     return
-
+def print_board():
+    utils.clrscreen()
+    getavalablepositions()
+    for i in [0,3,6]:
+        print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
+        if not i == 6:
+            print("-----")
 
 def play():
     while True:
         checkforend()
         if wincondition == 1:
+            print_board()
             print("Congrats! You win!")
             return wincondition
         elif wincondition == -1:
+            print_board()
             print("You loose l bozo")
             return wincondition
         elif wincondition == 0:
-            utils.clrscreen()
-            getavalablepositions()
-            for i in [0,3,6]:
-                print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
-                if not i == 6:
-                    print("-----")
+            print_board()
             choice = int(input("Enter a valid number currently shown on the grid\n:").strip().lower())
             if choice in pos:
                 pos[choice] = "X"
