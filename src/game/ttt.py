@@ -15,6 +15,7 @@ def getavalablepositions():
 #1 = won
 wincondition = 0
 def checkforend():
+    global wincondition
     #check for left vertical
     if pos[0] == pos[3] and pos[0] == pos[6]:
         if pos[0] == "X":
@@ -66,17 +67,19 @@ def checkforend():
 
 def bot():
     getavalablepositions()
-    while True:
-        botchoice = random.randint(0,8)
-        if botchoice in pos:
-            if botchoice in avpos:
-                pos[botchoice] = "O"
-                utils.wait(False, random.randint(1,3))
-                return
+    if not avpos == []:
+        while True:
+            botchoice = random.randint(0,8)
+            if botchoice in pos:
+                if botchoice in avpos:
+                    pos[botchoice] = "O"
+                    utils.wait(False, random.randint(1,3))
+                    return
 
 
 def play():
     while True:
+        checkforend()
         if wincondition == 1:
             print("Congrats! You win!")
             return wincondition
