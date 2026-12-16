@@ -5,6 +5,10 @@ import random
 import utils
 
 pos = [0,1,2,3,4,5,6,7,8]
+avpos = pos
+
+def getavalablepositions():
+    avpos = [x for x in pos if isinstance(x, int)]
 
 #0 = hasnt won yet
 #-1 = lost
@@ -61,21 +65,26 @@ def checkforend():
             wincondition = -1
 
 def bot():
+    getavalablepositions()
     while True:
         botchoice = random.randint(0,8)
         if botchoice in pos:
-            pos[botchoice] = "O"
-            return
+            if botchoice in avpos:
+                pos[botchoice] = "O"
+                utils.wait(False, random.randint(1,3))
+                return
+
 
 def play():
     while True:
         if wincondition == 1:
             print("Congrats! You win!")
-            return "Win"
+            return wincondition
         elif wincondition == -1:
             print("You loose l bozo")
-            return
+            return wincondition
         utils.clrscreen()
+        getavalablepositions()
         for i in [0,3,6]:
             print(f'{pos[0+i]}|{pos[1+i]}|{pos[2+i]}')
             if not i == 6:
